@@ -1,5 +1,11 @@
 # flutter_taxi_fare_app
 
+## Asset credits
+
+- [Taxi icon by Freepik on Flaticon](https://www.flaticon.com/free-icon/taxi_619006)
+- [Man with glasses icon by BabyCorn on Flaticon](https://www.flaticon.com/free-icon/man-with-glasses_18484449)
+- [Prompt by Cadson Demak](https://fonts.google.com/specimen/Prompt), licensed under the [SIL Open Font License](assets/fonts/OFL.txt)
+
 A new Flutter project.
 
 ## Getting Started

@@ -1,22 +1,26 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'taxi_design.dart';
+import 'views/splash_screen_ui.dart';
+
 void main() {
-  runApp(
-    FlutterTaxiFareApp()
-  );
+  runApp(const FlutterTaxiFareApp());
 }
 
-class FlutterTaxiFareApp extends StatefulWidget {
+class FlutterTaxiFareApp extends StatelessWidget {
   const FlutterTaxiFareApp({super.key});
 
   @override
-  State<FlutterTaxiFareApp> createState() => _FlutterTaxiFareAppState();
-}
-
-class _FlutterTaxiFareAppState extends State<FlutterTaxiFareApp> {
-  @override
   Widget build(BuildContext context) {
-    return MaterialApp();
+    return MaterialApp(
+      title: 'Taxi Fare',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: taxiYellow),
+        scaffoldBackgroundColor: taxiBackground,
+        fontFamily: 'Prompt',
+      ),
+      home: const SplashScreenUi(),
+    );
   }
 }
- 

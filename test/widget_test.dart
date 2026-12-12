@@ -1,30 +1,52 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_taxi_fare_app/main.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:flutter_taxi_fare_app/main.dart';
-
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('Shows splash, calculates the fare, and clears the form', (
+    tester,
+  ) async {
+    tester.view
+      ..devicePixelRatio = 1
+      ..physicalSize = const Size(412, 915);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     await tester.pumpWidget(const FlutterTaxiFareApp());
+    expect(find.text('Taxi Fare Calculator'), findsOneWidget);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(find.text('0.00'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    final calculate = find.text('คำนวณค่าโดยสาร');
+    await tester.tap(calculate);
+    await tester.pumpAndSettle();
+    expect(find.text('กรุณากรอกข้อมูลให้ครบถ้วน'), findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    final distance = find.byType(TextField).at(0);
+    final traffic = find.byType(TextField).at(1);
+    await tester.enterText(distance, '25');
+    await tester.enterText(traffic, '7');
+    await tester.tap(calculate);
+    await tester.pumpAndSettle();
+    expect(find.text('224.50'), findsOneWidget);
+
+    await tester.enterText(distance, '81.5');
+    await tester.enterText(traffic, '0');
+    await tester.tap(calculate);
+    await tester.pumpAndSettle();
+    expect(find.text('689.25'), findsOneWidget);
+
+    await tester.enterText(distance, 'NaN');
+    await tester.tap(calculate);
+    await tester.pumpAndSettle();
+    expect(find.text('กรุณากรอกระยะทางและเวลารถติดให้ถูกต้อง'), findsOneWidget);
+
+    await tester.tap(find.text('ยกเลิก'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<TextField>(distance).controller!.text, isEmpty);
+    expect(tester.widget<TextField>(traffic).controller!.text, isEmpty);
+    expect(find.text('0.00'), findsOneWidget);
   });
 }
